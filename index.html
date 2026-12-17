@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QR GENERATOR | Create and Scan QR Codes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR Code Generator Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- QR Code Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">▦</span>
+        QR<span>GENERATOR</span>
+    </div>
+
+    <div class="nav-label">SMART QR CODE PLATFORM</div>
+
+    <div class="auth-nav">
+        <span id="userEmail"></span>
+        <button type="button" id="logoutBtn" hidden>Logout</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <span class="tag">SIMPLE • SMART • POWERFUL</span>
+
+        <h1>Create QR Codes<br><span>Without Limits.</span></h1>
+
+        <p>
+            Generate, customize, save, scan and download professional
+            QR codes from one platform.
+        </p>
+    </section>
+
+    <!-- AUTHENTICATION SECTION -->
+    <section class="auth-section" id="authSection">
+
+        <div class="auth-heading">
+            <span class="tag">PERSONAL QR ACCOUNT</span>
+            <h2>Access Your Account</h2>
+            <p>Register or log in to save your QR codes online.</p>
+        </div>
+
+        <div class="auth-card">
+
+            <div class="auth-tabs">
+                <button type="button" id="showLogin" class="active">
+                    Login
+                </button>
+
+                <button type="button" id="showRegister">
+                    Register
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <h3>Welcome Back</h3>
+
+                <label for="loginEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" id="loginBtn">
+                    Login
+                </button>
+
+            </form>
+
+            <!-- REGISTRATION FORM -->
+            <form id="registerForm" hidden>
+
+                <h3>Create Your Account</h3>
+
+                <label for="registerName">Full Name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="registerEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="registerPassword">Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" id="registerBtn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p id="authMessage" role="status"></p>
+
+        </div>
+
+    </section>
+
+    <!-- USER DASHBOARD -->
+    <section id="userDashboard" hidden>
+
+        <div class="welcome-user">
+            <h2>Welcome, <span id="dashboardName">User</span>!</h2>
+            <p>Your personal QR code workspace.</p>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total Generated</span>
+            <h2 id="totalGenerated">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Saved QR Codes</span>
+            <h2 id="totalSaved">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>QR Types</span>
+            <h2>5</h2>
+        </div>
+
+    </section>
+
+    <!-- QR GENERATOR -->
+    <section class="generator">
+
+        <div class="input-section">
+
+            <h2>Create Your QR Code</h2>
+            <p class="subtitle">Configure your QR code below.</p>
+
+            <label for="qrName">QR Code Name</label>
+            <input
+                type="text"
+                id="qrName"
+                placeholder="My Business Website"
+            >
+
+            <label for="qrType">QR Code Type</label>
+
+            <select id="qrType">
+                <option value="url">Website URL</option>
+                <option value="text">Plain Text</option>
+                <option value="phone">Phone Number</option>
+                <option value="email">Email Address</option>
+                <option value="wifi">Wi-Fi Network</option>
+            </select>
+
+            <div id="dynamicFields">
+
+                <label for="qrInput">Website URL</label>
+
+                <input
+                    type="text"
+                    id="qrInput"
+                    placeholder="https://example.com"
+                >
+
+            </div>
+
+            <div class="customization">
+
+                <h3>QR Customization</h3>
+
+                <div class="color-options">
+
+                    <div>
+                        <label for="qrColor">QR Color</label>
+                        <input type="color" id="qrColor" value="#6c35d5">
+                    </div>
+
+                    <div>
+                        <label for="bgColor">Background</label>
+                        <input type="color" id="bgColor" value="#ffffff">
+                    </div>
+
+                </div>
+
+                <label for="qrSize">QR Code Size</label>
+
+                <select id="qrSize">
+                    <option value="160">Small</option>
+                    <option value="220" selected>Medium</option>
+                    <option value="300">Large</option>
+                    <option value="400">Extra Large</option>
+                </select>
+
+                <label for="logoUpload">Upload Your Logo</label>
+
+                <input
+                    type="file"
+                    id="logoUpload"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <button type="button" id="removeLogo" class="remove-logo">
+                    Remove Logo
+                </button>
+
+            </div>
+
+            <button type="button" id="generateBtn">
+                Generate QR Code
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </div>
+
+        <!-- QR PREVIEW -->
+        <div class="preview-section">
+
+            <div class="preview-heading">
+                <h2>Your QR Code</h2>
+                <span class="live-status">● READY</span>
+            </div>
+
+            <div class="qr-preview">
+
+                <div id="qrcode">
+                    <div class="placeholder">
+                        <span>▦</span>
+                        <p>Your QR code will appear here</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p id="previewName" class="preview-description">
+                Your QR code preview will appear here.
+            </p>
+
+            <button type="button" id="downloadBtn" class="download-btn" disabled>
+                Download PNG
+            </button>
+
+            <button type="button" id="copyBtn" class="copy-btn" disabled>
+                Copy QR Code
+            </button>
+
+            <button type="button" id="saveBtn" class="save-btn" disabled>
+                Save to Online History
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- QR SCANNER -->
+    <section class="scanner-section">
+
+        <div class="scanner-heading">
+
+            <span class="tag">NEW FEATURE</span>
+
+            <h2>QR Code Scanner</h2>
+
+            <p>
+                Scan an existing QR code using your camera
+                or upload an image.
+            </p>
+
+        </div>
+
+        <div class="scanner-card">
+
+            <div id="reader"></div>
+
+            <div class="scanner-controls">
+
+                <button type="button" id="startScanner" class="scanner-start">
+                    Start Camera Scanner
+                </button>
+
+                <button type="button" id="stopScanner" class="scanner-stop" disabled>
+                    Stop Scanner
+                </button>
+
+            </div>
+
+            <div class="upload-scan">
+
+                <label for="scanImage">Or upload a QR code image</label>
+
+                <input type="file" id="scanImage" accept="image/*">
+
+            </div>
+
+            <div id="scanStatus" role="status">
+                Scanner is ready.
+            </div>
+
+            <div id="scanResult" class="scan-result">
+
+                <h3>Scanned Information</h3>
+
+                <textarea
+                    id="scannedText"
+                    readonly
+                    placeholder="Your scanned information will appear here..."
+                ></textarea>
+
+                <div class="scan-actions">
+
+                    <button type="button" id="copyScanned" disabled>
+                        Copy Result
+                    </button>
+
+                    <button type="button" id="openScanned" disabled>
+                        Open Website
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ONLINE QR HISTORY -->
+    <section class="history-section">
+
+        <div class="history-heading">
+
+            <div>
+                <h2>My QR Code History</h2>
+                <p>Your personal saved QR codes.</p>
+            </div>
+
+            <button type="button" id="clearHistory" class="clear-btn">
+                Clear My History
+            </button>
+
+        </div>
+
+        <div id="historyList" class="history-list">
+
+            <div class="empty-history">
+                Log in to view your saved QR codes.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <h2>Built for Everyone</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <span>⚡</span>
+                <h3>Fast Generation</h3>
+                <p>Create QR codes within seconds.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>🎨</span>
+                <h3>Customization</h3>
+                <p>Customize colors, sizes and logos.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>📷</span>
+                <h3>QR Scanner</h3>
+                <p>Read QR codes using your camera.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 QR GENERATOR. BY FELIX.</p>
+</footer>
+
+<!-- APPLICATION SCRIPTS -->
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

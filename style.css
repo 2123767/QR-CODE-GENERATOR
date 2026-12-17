@@ -1,0 +1,959 @@
+
+/* =====================================
+   QR CODE GENERATOR - MAIN STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0c0a16;
+    color: #fff;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    width: 85%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #292438;
+    background: #100d1d;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span:last-child {
+    color: #a77aff;
+}
+
+.logo-icon {
+    color: #a77aff;
+    font-size: 28px;
+    margin-right: 7px;
+}
+
+.nav-label {
+    color: #a99ebd;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.auth-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#userEmail {
+    color: #b991ff;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#logoutBtn {
+    width: auto;
+    padding: 9px 16px;
+    background: #38202b;
+    color: #ff9caa;
+    font-size: 12px;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+    text-align: center;
+    padding: 70px 10px 40px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 17px;
+    background: #211735;
+    color: #b991ff;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #a77aff;
+}
+
+.hero p {
+    max-width: 620px;
+    margin: auto;
+    color: #aaa2b9;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* =====================================
+   AUTHENTICATION SECTION
+===================================== */
+
+.auth-section {
+    width: 100%;
+    max-width: 500px;
+    margin: 55px auto;
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-heading h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.auth-heading p {
+    color: #aaa2b9;
+    font-size: 13px;
+}
+
+.auth-card {
+    background: #151222;
+    border: 1px solid #302740;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.auth-tabs button {
+    background: #211a30;
+    color: #aaa2b9;
+    padding: 13px;
+}
+
+.auth-tabs button.active {
+    background: #8b51e8;
+    color: white;
+}
+
+.auth-card form h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.auth-card form label {
+    display: block;
+    margin: 17px 0 8px;
+}
+
+.auth-card form input {
+    width: 100%;
+    padding: 14px;
+    background: #0e0b18;
+    border: 1px solid #3a304c;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.auth-card form input:focus {
+    border-color: #a77aff;
+}
+
+.auth-card form button {
+    margin-top: 22px;
+    background: #8b51e8;
+    color: white;
+}
+
+#authMessage {
+    margin-top: 18px;
+    color: #b991ff;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* =====================================
+   USER DASHBOARD
+===================================== */
+
+#userDashboard {
+    margin: 30px 0;
+    padding: 25px;
+    background: #151222;
+    border: 1px solid #302740;
+    border-radius: 12px;
+}
+
+.welcome-user h2 {
+    font-size: 22px;
+}
+
+.welcome-user h2 span {
+    color: #b991ff;
+}
+
+.welcome-user p {
+    color: #aaa2b9;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #151222;
+    border: 1px solid #302740;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.stat-card span {
+    color: #aaa2b9;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    color: #b991ff;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+/* =====================================
+   MAIN GENERATOR
+===================================== */
+
+.generator,
+.workspace {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 30px;
+    background: #151222;
+    border: 1px solid #302740;
+    border-radius: 16px;
+    padding: 35px;
+}
+
+.input-section h2,
+.preview-heading h2,
+.panel h2 {
+    font-size: 22px;
+}
+
+.subtitle {
+    color: #a69bb5;
+    margin: 10px 0 25px;
+    font-size: 14px;
+}
+
+/* =====================================
+   INPUT FIELDS
+===================================== */
+
+label {
+    display: block;
+    color: #d5cde0;
+    font-size: 13px;
+    margin: 17px 0 9px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 14px;
+    background: #0e0b18;
+    border: 1px solid #3a304c;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #a77aff;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    background: #0e0b18;
+    border: 1px solid #3a304c;
+    border-radius: 7px;
+    color: #cfc5dd;
+    font-size: 12px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #a77aff;
+}
+
+/* =====================================
+   QR TYPE FIELDS
+===================================== */
+
+.qr-fields {
+    margin-top: 15px;
+    padding: 18px;
+    background: #100d1b;
+    border: 1px solid #302740;
+    border-radius: 9px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =====================================
+   CUSTOMIZATION
+===================================== */
+
+.customization {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #302740;
+}
+
+.customization h3 {
+    font-size: 16px;
+}
+
+.color-options,
+.color-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 43px;
+    background: #0e0b18;
+    border: 1px solid #3a304c;
+    border-radius: 7px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.help-text {
+    color: #91889e;
+    font-size: 11px;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover {
+    opacity: .88;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#generateBtn,
+.download-btn,
+.save-btn {
+    margin-top: 18px;
+    background: #8b51e8;
+    color: white;
+}
+
+#generateBtn:hover,
+.download-btn:hover,
+.save-btn:hover {
+    background: #a16cff;
+}
+
+.remove-logo {
+    margin-top: 10px;
+    background: #30233d;
+    color: #d5cde0;
+    padding: 10px;
+    font-size: 12px;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.button-row button {
+    flex: 1;
+}
+
+/* =====================================
+   QR PREVIEW
+===================================== */
+
+.preview-section,
+.preview-panel {
+    background: #100d1b;
+    border: 1px solid #302740;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    min-width: 0;
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.live-status {
+    color: #63d99b;
+    font-size: 10px;
+}
+
+.qr-preview,
+#qrcode {
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 25px;
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    overflow: auto;
+}
+
+#qrcode canvas,
+#qrcode img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.placeholder,
+.empty-preview {
+    text-align: center;
+    color: #8b8495;
+}
+
+.placeholder span {
+    font-size: 65px;
+}
+
+.placeholder p {
+    font-size: 13px;
+}
+
+.preview-description {
+    color: #aaa2b9;
+    font-size: 12px;
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+.download-btn {
+    margin-top: 0;
+}
+
+.copy-btn {
+    margin-top: 10px;
+    background: #292238;
+    color: white;
+}
+
+.save-btn {
+    margin-top: 10px;
+}
+
+#message {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   QR SCANNER
+===================================== */
+
+.scanner-section,
+.scanner-panel {
+    margin-top: 60px;
+    padding: 35px;
+    background: #151222;
+    border: 1px solid #302740;
+    border-radius: 16px;
+}
+
+.scanner-heading {
+    margin-bottom: 25px;
+}
+
+.scanner-heading h2 {
+    font-size: 24px;
+}
+
+.scanner-heading p {
+    color: #aaa2b9;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.scanner-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.scanner-box {
+    padding: 22px;
+    background: #100d1b;
+    border: 1px solid #302740;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.scanner-box h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.scanner-box p {
+    color: #aaa2b9;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+#reader {
+    width: 100%;
+    min-height: 250px;
+    margin: 15px 0;
+    padding: 10px;
+    background: #0c0a16;
+    border: 1px solid #302740;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+#reader video {
+    width: 100% !important;
+    border-radius: 7px;
+}
+
+#reader button {
+    width: auto;
+    padding: 9px 15px;
+    margin: 5px;
+    background: #8b51e8;
+    color: white;
+}
+
+#scanStatus {
+    color: #aaa2b9;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.scan-result {
+    margin-top: 20px;
+    padding: 18px;
+    background: #0e0b18;
+    border: 1px solid #3a304c;
+    border-radius: 9px;
+}
+
+.scan-result h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+#scannedText {
+    display: block;
+    padding: 12px;
+    color: #63d99b;
+    background: #151222;
+    border-radius: 7px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.scan-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.scan-actions button {
+    flex: 1;
+    background: #8b51e8;
+    color: white;
+}
+
+/* =====================================
+   QR HISTORY
+===================================== */
+
+.history-section {
+    margin-top: 65px;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.history-heading h2 {
+    font-size: 24px;
+}
+
+.history-heading p {
+    color: #aaa2b9;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.clear-btn {
+    width: auto;
+    background: #38202b;
+    color: #ff9caa;
+    padding: 12px 18px;
+}
+
+.history-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.empty-history {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+    border: 1px dashed #463853;
+    border-radius: 10px;
+    color: #aaa2b9;
+    font-size: 13px;
+}
+
+.history-card,
+.history-item {
+    background: #151222;
+    border: 1px solid #302740;
+    padding: 18px;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.history-card h3,
+.history-item h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.history-card p,
+.history-item p {
+    font-size: 11px;
+    color: #aaa2b9;
+    margin-bottom: 12px;
+}
+
+.history-qr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    margin: 12px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.history-qr canvas,
+.history-qr img,
+.history-card img,
+.history-item img {
+    display: block;
+    width: 140px;
+    max-width: 100%;
+    height: auto;
+    margin: 12px auto;
+}
+
+.history-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.history-actions button,
+.history-card button,
+.history-item button {
+    font-size: 11px;
+    padding: 10px 5px;
+    margin-top: 8px;
+}
+
+.history-download {
+    background: #8b51e8;
+    color: white;
+}
+
+.history-delete {
+    background: #38202b;
+    color: #ff9caa;
+}
+
+/* =====================================
+   FEATURES
+===================================== */
+
+.features {
+    padding: 75px 0;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 27px;
+    margin-bottom: 35px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: #151222;
+    border: 1px solid #302740;
+    padding: 30px 20px;
+    border-radius: 12px;
+}
+
+.feature-card span {
+    font-size: 30px;
+}
+
+.feature-card h3 {
+    margin: 17px 0 10px;
+}
+
+.feature-card p {
+    color: #aaa2b9;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #292438;
+    color: #91889e;
+    font-size: 12px;
+}
+
+/* =====================================
+   GENERAL HIDDEN ELEMENTS
+===================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 800px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .generator,
+    .workspace {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .scanner-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .history-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-section {
+        width: 90%;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .navbar {
+        padding: 15px 4%;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .nav-label {
+        font-size: 8px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .hero {
+        padding: 50px 10px 30px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .generator,
+    .workspace,
+    .scanner-section,
+    .scanner-panel {
+        padding: 16px;
+    }
+
+    .history-list {
+        grid-template-columns: 1fr;
+    }
+
+    .history-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .color-options,
+    .color-grid {
+        gap: 10px;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .scan-actions {
+        flex-direction: column;
+    }
+
+    .qr-preview,
+    #qrcode {
+        min-height: 230px;
+    }
+
+    .auth-card {
+        padding: 20px;
+    }
+
+    .auth-heading h2 {
+        font-size: 21px;
+    }
+
+    .auth-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #userEmail {
+        max-width: 65%;
+    }
+
+}
